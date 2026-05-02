@@ -34,4 +34,17 @@ ubuntuadmin@ubuntu01:~$ sudo reboot
 # Переименование Volume Group
 ubuntuadmin@ubuntu01:~$ sudo vgrename ubuntu-vg ubuntu-otos
   Volume group "ubuntu-vg" successfully renamed to "ubuntu-otos"
-# Правим /boot/grub/grub.cfg. Везде меняем старое название на новое, дефис меняется на два дефиса. Если все правильно грузимся с новым именем и проверяем.
+# Правим /boot/grub/grub.cfg. Везде меняем старое название на новое, дефис меняется на два дефиса. 
+# Создаём постоянную символическую ссылку
+ubuntuadmin@ubuntu01:~$ sudo ln -sf /dev/mapper/ubuntu--otus-ubuntu--lv /dev/mapper/ubuntu--vg-ubuntu--lv
+ubuntuadmin@ubuntu01:~$ ls -la /dev/mapper/ubuntu--vg-ubuntu--lv
+lrwxrwxrwx 1 root root 35 May  2 05:51 /dev/mapper/ubuntu--vg-ubuntu--lv -> /dev/mapper/ubuntu--otus-ubuntu--lv
+# Обновляем initramfs
+ubuntuadmin@ubuntu01:~$ sudo update-initramfs -u
+update-initramfs: Generating /boot/initrd.img-6.18.7-061807-generic
+# Перезагружаемся
+# Система загрузилась успешно
+ubuntuadmin@ubuntu01:~$ sudo vgs
+[sudo] password for ubuntuadmin:
+  VG          #PV #LV #SN Attr   VSize   VFree
+  ubuntu-otus   1   1   0 wz--n- <48.00g 24.00g
